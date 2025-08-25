@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:orientation="vertical"
+    android:background="@drawable/background_edit_profile"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_height="match_parent">
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:text="@string/lbl_edit_your_profile"
+        android:fontFamily="@font/dmsans_bold"
+        android:layout_marginTop="@dimen/margin_large"
+        android:layout_marginBottom="@dimen/margin_medium_2"
+        android:textSize="@dimen/text_regular_3x"/>
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:layout_width="wrap_content"
+        android:layout_marginTop="@dimen/margin_medium_2"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/margin_medium_2"
+        android:text="@string/lbl_name"/>
+
+    <EditText
+        android:id="@+id/nameDialog"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/margin_medium_2"
+        android:layout_marginEnd="@dimen/margin_medium_2"
+        android:layout_marginTop="@dimen/margin_medium"
+        android:autofillHints=""
+        android:inputType="text" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:layout_width="wrap_content"
+        android:layout_marginTop="@dimen/margin_medium_2"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/margin_medium_2"
+        android:text="Phone"/>
+
+    <EditText
+        android:id="@+id/phoneNumberDialog"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/margin_medium_2"
+        android:layout_marginEnd="@dimen/margin_medium_2"
+        android:inputType="phone"
+        android:layout_marginTop="@dimen/margin_medium"/>
+
+    <LinearLayout
+        android:id="@+id/llSaveCancel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/margin_medium_2"
+        android:layout_marginTop="@dimen/margin_large"
+        android:weightSum="1"
+        android:layout_gravity="center_horizontal"
+        android:orientation="horizontal">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnCancelDialog"
+            android:layout_width="110dp"
+            android:layout_height="50dp"
+            android:layout_weight="0.5"
+            app:backgroundTint="@color/secondaryTextColor"
+            android:layout_marginEnd="@dimen/margin_medium_2"
+            app:cornerRadius="@dimen/margin_medium_3"
+            android:text="@string/lbl_cancel"/>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnUpdateDialog"
+            android:layout_width="110dp"
+            android:layout_height="50dp"
+            android:layout_weight="0.5"
+            app:backgroundTint="@color/colorPrimary"
+            app:cornerRadius="@dimen/margin_medium_3"
+            android:text="@string/lbl_save"/>
+    </LinearLayout>
+</LinearLayout>

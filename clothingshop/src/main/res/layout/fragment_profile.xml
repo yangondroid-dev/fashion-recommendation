@@ -1,0 +1,384 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:padding="16dp"
+    android:background="@color/white">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="start">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <FrameLayout
+                android:id="@+id/flProfileImage"
+                android:layout_gravity="start"
+                android:layout_marginTop="@dimen/margin_large"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content">
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="wrap_content"
+                    app:cardCornerRadius="@dimen/margin_medium_3"
+                    android:layout_gravity="center"
+                    android:layout_margin="@dimen/margin_small"
+                    android:layout_height="wrap_content">
+                    <ImageView
+                        android:id="@+id/ivProfileImage"
+                        android:layout_width="120dp"
+                        android:layout_height="120dp"
+                        android:layout_gravity="center"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/placeholder"
+                        android:contentDescription="@string/content_restaurant_image" />
+                </com.google.android.material.card.MaterialCardView>
+
+                <ProgressBar
+                    android:id="@+id/loadingProgress"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:visibility="gone"
+                    android:elevation="1dp"
+                    android:indeterminateTint="@color/colorPrimary"
+                    android:layout_gravity="center" />
+            </FrameLayout>
+
+            <!-- Restaurant Name -->
+            <TextView
+                android:id="@+id/tvRestaurantName"
+                android:layout_width="wrap_content"
+                android:layout_toEndOf="@id/flProfileImage"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin_medium_2"
+                android:textSize="@dimen/text_regular_3x"
+                android:layout_marginBottom="@dimen/margin_card_medium"
+                android:textStyle="bold"
+                android:gravity="start"
+                android:layout_marginTop="36dp"
+                android:textColor="@color/black" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/tvRestaurantName"
+                android:layout_alignStart="@id/tvRestaurantName"
+                android:layout_toEndOf="@id/flProfileImage"
+                android:layout_gravity="center_horizontal"
+                android:orientation="horizontal">
+
+                <ProgressBar
+                    android:id="@+id/progressStatus"
+                    android:layout_width="wrap_content"
+                    android:visibility="gone"
+                    android:layout_height="wrap_content"/>
+                <ImageView
+                    android:id="@+id/ivOpenStatus"
+                    android:layout_width="50dp"
+                    android:visibility="visible"
+                    android:layout_height="60dp"
+                    android:src="@drawable/open_now"/>
+            </LinearLayout>
+        </RelativeLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/black"
+            android:text="Personal Informations"
+            android:letterSpacing="0.03"
+            android:textSize="@dimen/text_regular_2x"
+            android:layout_marginTop="@dimen/margin_medium_3"
+            android:fontFamily="@font/dmsans_medium"/>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_medium"
+            android:background="@drawable/background_utilities"
+            android:orientation="vertical">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/margin_medium"
+                android:layout_marginStart="@dimen/margin_medium_2"
+                android:layout_marginBottom="@dimen/margin_medium"
+                android:layout_marginTop="@dimen/margin_medium_2"
+                android:text="@string/lbl_phone"
+                android:layout_gravity="center_vertical" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvPhone"
+                android:layout_width="wrap_content"
+                android:fontFamily="@font/dmsans_regular"
+                android:layout_marginStart="@dimen/margin_medium_2"
+                android:layout_marginBottom="@dimen/margin_medium_2"
+                android:layout_height="wrap_content"
+                android:text="09478444544"
+                android:textColor="@color/black"
+                android:textSize="@dimen/text_regular_2x" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_medium"
+            android:orientation="vertical"
+            android:background="@drawable/background_utilities">
+            <androidx.appcompat.widget.AppCompatTextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin_medium_2"
+                android:layout_marginBottom="@dimen/margin_medium"
+                android:text="@string/lbl_address"
+                android:layout_marginTop="@dimen/margin_medium_2" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvAddress"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/margin_medium_2"
+                android:layout_marginStart="@dimen/margin_medium_2"
+                android:textColor="@color/black"
+                android:textSize="@dimen/text_regular_2x"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginTop="@dimen/margin_medium"
+            android:background="@drawable/background_utilities">
+            <androidx.appcompat.widget.AppCompatTextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin_medium_2"
+                android:layout_marginBottom="@dimen/margin_medium"
+                android:text="@string/lbl_location"
+                android:layout_marginTop="@dimen/margin_medium_2" />
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/margin_medium_2"
+                android:layout_marginStart="@dimen/margin_medium_2"
+                android:orientation="horizontal">
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/tvLat"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/black"
+                    android:layout_marginTop="@dimen/margin_medium"
+                    android:text="@string/_0_0"
+                    android:textSize="@dimen/text_regular_2x"
+                    android:textStyle="bold" />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/tvLong"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/margin_medium_2"
+                    android:layout_toEndOf="@id/tvLat"
+                    android:layout_marginTop="@dimen/margin_medium"
+                    android:textColor="@color/black"
+                    android:text="@string/_0_0"
+                    android:textSize="@dimen/text_regular_2x"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:id="@+id/navigateToMap"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="?attr/selectableItemBackgroundBorderless"
+                    android:orientation="vertical"
+                    android:layout_marginEnd="@dimen/margin_medium_2"
+                    android:layout_alignParentEnd="true"
+                    tools:ignore="RelativeOverlap,UseCompoundDrawables">
+
+                    <ImageView
+                        android:layout_width="@dimen/margin_medium_3"
+                        android:layout_height="@dimen/margin_medium_3"
+                        android:layout_gravity="center_horizontal"
+                        android:contentDescription="@string/content_map_icon"
+                        android:src="@drawable/location"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/lbl_map"
+                        android:textSize="@dimen/text_small"/>
+                </LinearLayout>
+            </RelativeLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/background_utilities"
+            android:layout_marginTop="@dimen/margin_medium">
+            <androidx.appcompat.widget.AppCompatTextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin_medium_2"
+                android:layout_marginBottom="@dimen/margin_medium"
+                android:layout_marginTop="@dimen/margin_medium_2"
+                android:text="@string/lbl_email" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvEmail"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/black"
+                android:layout_marginBottom="@dimen/margin_medium_2"
+                android:layout_marginStart="@dimen/margin_medium_2"
+                android:textSize="@dimen/text_regular_2x"
+                android:textStyle="bold" />
+        </LinearLayout>
+        
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/black"
+            android:text="Utilities"
+            android:letterSpacing="0.03"
+            android:textSize="@dimen/text_regular_2x"
+            android:layout_marginTop="@dimen/margin_medium_3"
+            android:fontFamily="@font/dmsans_medium"/>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_medium_2"
+            android:orientation="vertical">
+
+            <RelativeLayout
+                android:id="@+id/llChangeLocatoin"
+                android:focusable="true"
+                android:paddingTop="@dimen/margin_medium_2"
+                android:paddingBottom="@dimen/margin_medium_2"
+                android:clickable="true"
+                android:foreground="?attr/selectableItemBackgroundBorderless"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+                <ImageView
+                    android:id="@+id/ivLocation"
+                    android:layout_centerVertical="true"
+                    android:layout_width="@dimen/margin_medium_2"
+                    android:layout_height="@dimen/margin_medium_2"
+                    android:layout_marginStart="@dimen/margin_medium"
+                    android:src="@drawable/location"/>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_toEndOf="@id/ivLocation"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="@dimen/margin_medium_2"
+                    android:textColor="@color/black"
+                    android:text="Change Shop Location"/>
+
+                <ImageView
+                    android:layout_width="25dp"
+                    android:layout_height="20dp"
+                    android:src="@drawable/chevron_right"
+                    android:layout_marginEnd="@dimen/margin_medium_2"
+                    android:layout_alignParentEnd="true"/>
+            </RelativeLayout>
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_marginTop="@dimen/margin_small"
+                android:layout_marginStart="@dimen/margin_medium"
+                android:layout_marginEnd="@dimen/margin_medium_2"
+                android:layout_height="0.5dp"
+                android:background="#A9A9A9" />
+            <RelativeLayout
+                android:id="@+id/llUpdateProfile"
+                android:layout_width="match_parent"
+                android:clickable="true"
+                android:focusable="true"
+                android:paddingBottom="@dimen/margin_medium_2"
+                android:paddingTop="@dimen/margin_medium_2"
+                android:foreground="?attr/selectableItemBackgroundBorderless"
+                android:layout_height="wrap_content">
+                <ImageView
+                    android:id="@+id/ivEditProfile"
+                    android:layout_width="@dimen/margin_medium_2"
+                    android:layout_height="@dimen/margin_medium_2"
+                    android:layout_marginStart="@dimen/margin_medium"
+                    android:layout_centerVertical="true"
+                    android:src="@drawable/edit_shop"/>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_toEndOf="@id/ivEditProfile"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="@dimen/margin_medium_2"
+                    android:textColor="@color/black"
+                    android:text="Update Profile"/>
+
+                <ImageView
+                    android:layout_width="25dp"
+                    android:layout_height="20dp"
+                    android:src="@drawable/chevron_right"
+                    android:layout_marginEnd="@dimen/margin_medium_2"
+                    android:layout_alignParentEnd="true"/>
+            </RelativeLayout>
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="0.5dp"
+                android:layout_marginEnd="@dimen/margin_medium_2"
+                android:layout_marginTop="@dimen/margin_small"
+                android:layout_marginStart="@dimen/margin_medium"
+                android:background="#A9A9A9" />
+
+            <RelativeLayout
+                android:id="@+id/llContactUs"
+                android:focusable="true"
+                android:paddingTop="@dimen/margin_medium_2"
+                android:layout_width="match_parent"
+                android:paddingBottom="@dimen/margin_medium_2"
+                android:clickable="true"
+                android:foreground="?attr/selectableItemBackgroundBorderless"
+                android:layout_height="wrap_content">
+                <ImageView
+                    android:id="@+id/ivLogout"
+                    android:layout_width="@dimen/margin_medium_2"
+                    android:layout_height="@dimen/margin_medium_2"
+                    android:layout_marginStart="@dimen/margin_medium"
+                    android:layout_centerVertical="true"
+                    android:src="@drawable/phone_64px"/>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_toEndOf="@id/ivLogout"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="@dimen/margin_medium_2"
+                    android:textColor="@color/black"
+                    android:text="Contact Us"/>
+
+                <ImageView
+                    android:layout_width="25dp"
+                    android:layout_height="20dp"
+                    android:src="@drawable/chevron_right"
+                    android:layout_marginEnd="@dimen/margin_medium_2"
+                    android:layout_alignParentEnd="true"/>
+            </RelativeLayout>
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnLogout"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:textColor="@color/white"
+            android:text="Log out"
+            app:cornerRadius="@dimen/margin_medium_2"
+            android:layout_marginTop="@dimen/margin_large"/>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="taste_list">
+        <item>Savory</item>
+        <item>Astringent</item>
+        <item>Salty</item>
+        <item>Sour</item>
+        <item>Sweet</item>
+        <item>Spicy</item>
+        <item>Fatty</item> //avocados,cheese
+    </string-array>
+
+    <string-array name="taste_list_search">
+        <item>All</item>
+        <item>Savory</item>
+        <item>Astringent</item>
+        <item>Salty</item>
+        <item>Sour</item>
+        <item>Sweet</item>
+        <item>Spicy</item>
+        <item>Fatty</item> //avocados,cheese
+    </string-array>
+    <array name="initial_price_range">
+        <item>1000</item> <!-- Min -->
+        <item>10000</item> <!-- Max -->
+    </array>
+</resources>

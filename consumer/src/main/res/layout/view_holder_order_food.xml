@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_margin="@dimen/margin_small">
+
+    <FrameLayout
+        android:id="@+id/flImage"
+        android:layout_width="match_parent"
+        android:clickable="true"
+        android:focusable="true"
+        android:foreground="?attr/selectableItemBackgroundBorderless"
+        android:layout_height="160dp">
+
+        <com.google.android.material.card.MaterialCardView
+            app:cardCornerRadius="@dimen/margin_medium_2"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/ivPosterImage"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:src="@drawable/images_curry"/>
+        </com.google.android.material.card.MaterialCardView>
+
+        <View
+            android:id="@+id/overlayClosed"
+            android:layout_width="match_parent"
+            android:layout_height="160dp"
+            android:background="@drawable/background_closed_view"
+            android:visibility="visible"
+            android:elevation="@dimen/margin_medium"/>
+
+        <TextView
+            android:id="@+id/tvAvailable"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Not Available"
+            android:textColor="@color/white"
+            android:backgroundTint="@color/little_white"
+            android:paddingStart="@dimen/margin_medium_2"
+            android:paddingEnd="@dimen/margin_medium_2"
+            android:visibility="visible"
+            android:rotation="325"
+            android:letterSpacing="0.05"
+            android:layout_gravity="center"
+            android:textStyle="italic"
+            android:textSize="@dimen/text_regular_3x"
+            android:elevation="@dimen/margin_medium_2"/>
+
+            <ImageView
+                android:id="@+id/ivAdd"
+                android:layout_width="@dimen/margin_30dp"
+                android:layout_height="@dimen/margin_30dp"
+                android:layout_marginEnd="@dimen/margin_medium"
+                android:layout_marginBottom="@dimen/margin_medium"
+                android:src="@drawable/plus"
+                android:layout_gravity="end|bottom" />
+    </FrameLayout>
+
+    <RelativeLayout
+        android:id="@+id/rlFoodInfo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/margin_medium"
+        android:layout_below="@id/flImage">
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="start"
+            android:layout_marginTop="@dimen/margin_medium"
+            android:layout_marginEnd="@dimen/margin_small"
+            android:text="Mixed paella"
+            android:textAlignment="textStart"
+            android:textColor="@color/black"
+            android:textSize="@dimen/text_regular_2x" />
+
+        <LinearLayout
+            android:id="@+id/llCalories"
+            android:layout_below="@id/tvTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:layout_marginEnd="@dimen/margin_small"
+                android:layout_gravity="center_vertical"
+                android:src="@drawable/flame_calories"
+                />
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvCal"
+                android:text="_ Kcal"
+                android:fontFamily="@font/rubik_light"
+                android:layout_marginTop="@dimen/margin_small"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+        </LinearLayout>
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvPrice"
+            android:text="4500"
+            android:textSize="@dimen/text_regular_2x"
+            android:fontFamily="@font/rubik_medium"
+            android:layout_marginBottom="@dimen/margin_medium"
+            android:textColor="@color/black"
+            android:layout_below="@id/llCalories"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+
+
+    </RelativeLayout>
+
+</RelativeLayout>

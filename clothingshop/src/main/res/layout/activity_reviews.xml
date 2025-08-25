@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    tools:context=".ui.activities.ReviewsActivity">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+            <com.google.android.material.appbar.AppBarLayout
+                android:id="@+id/appBar"
+                android:layout_width="match_parent"
+                android:layout_height="?attr/actionBarSize">
+
+                <com.google.android.material.appbar.MaterialToolbar
+                    android:id="@+id/toolBar"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@color/white"
+                    app:title="Reviews and Ratings"
+                    app:titleTextColor="@color/black"
+                    app:titleCentered="true" />
+            </com.google.android.material.appbar.AppBarLayout>
+
+            <RelativeLayout
+                android:id="@+id/rlRatingCard"
+                android:background="@drawable/background_ratings"
+                android:layout_width="match_parent"
+                android:layout_marginStart="@dimen/margin_medium_2"
+                android:layout_marginTop="@dimen/margin_medium"
+                android:layout_below="@id/appBar"
+                android:layout_marginEnd="@dimen/margin_medium_2"
+                android:layout_height="200dp">
+
+                <LinearLayout
+                    android:id="@+id/llRatings"
+                    android:layout_width="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/margin_large"
+                    android:orientation="vertical">
+                    <TextView
+                        android:id="@+id/tvRatingInCard"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="3.6"
+                        android:textStyle="bold"
+                        android:gravity="center_vertical"
+                        android:textSize="@dimen/text_heading_1x"/>
+
+                    <RatingBar
+                        android:id="@+id/tvStarInCard"
+                        android:saveEnabled="false"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center_vertical"
+                        android:layout_marginTop="@dimen/margin_medium"
+                        android:numStars="5"
+                        android:progressTint="@color/gold"
+                        style="@style/CustomRatingBar"
+                        android:rating="3.5"
+                        android:stepSize="0.0"/>
+
+                    <TextView
+                        android:id="@+id/tvAllRatings"
+                        android:layout_width="wrap_content"
+                        android:fontFamily="@font/dmsans_regular"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_medium"
+                        android:text="All Ratings (23)"/>
+                </LinearLayout>
+
+                <RelativeLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_toEndOf="@id/llRatings"
+                    android:layout_marginStart="@dimen/margin_38dp">
+
+                    <LinearLayout
+                        android:id="@+id/llFiveStar"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="13dp"
+                            android:textSize="@dimen/text_small"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/dmsans_light"
+                            android:text="5"/>
+
+                        <ImageView
+                            android:layout_width="12dp"
+                            android:layout_height="12dp"
+                            android:layout_marginStart="@dimen/margin_small"
+                            android:layout_gravity="center_vertical"
+                            android:src="@drawable/star"/>
+
+                        <ProgressBar
+                            android:id="@+id/ratingProgressBar5"
+                            style="@android:style/Widget.ProgressBar.Horizontal"
+                            android:layout_width="130dp"
+                            android:layout_height="5dp"
+                            android:layout_marginStart="@dimen/margin_medium"
+                            android:layout_gravity="center_vertical"
+                            android:max="5"
+                            android:progress="0"
+                            android:progressBackgroundTint="#DEDCDC"
+                            android:progressTint="@color/gold"/>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/llFourStar"
+                        android:layout_width="wrap_content"
+                        android:layout_alignStart="@id/llFiveStar"
+                        android:layout_below="@id/llFiveStar"
+                        android:layout_marginTop="@dimen/margin_medium"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="13dp"
+                            android:layout_height="wrap_content"
+                            android:textSize="@dimen/text_small"
+                            android:fontFamily="@font/dmsans_light"
+                            android:text="4"/>
+
+                        <ImageView
+                            android:layout_width="12dp"
+                            android:layout_height="12dp"
+                            android:layout_marginStart="@dimen/margin_small"
+                            android:layout_gravity="center_vertical"
+                            android:src="@drawable/star"/>
+
+                        <ProgressBar
+                            android:id="@+id/ratingProgressBar4"
+                            style="@android:style/Widget.ProgressBar.Horizontal"
+                            android:layout_width="130dp"
+                            android:layout_height="5dp"
+                            android:layout_marginStart="@dimen/margin_medium"
+                            android:layout_gravity="center_vertical"
+                            android:max="5"
+                            android:progressBackgroundTint="#DEDCDC"
+                            android:progressTint="@color/gold"/>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/llThreeStar"
+                        android:layout_width="wrap_content"
+                        android:layout_alignStart="@id/llFiveStar"
+                        android:layout_below="@id/llFourStar"
+                        android:layout_marginTop="@dimen/margin_medium"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="13dp"
+                            android:layout_height="wrap_content"
+                            android:textSize="@dimen/text_small"
+                            android:fontFamily="@font/dmsans_light"
+                            android:text="3"/>
+
+                        <ImageView
+                            android:layout_width="12dp"
+                            android:layout_height="12dp"
+                            android:layout_marginStart="@dimen/margin_small"                            android:layout_gravity="center_vertical"
+                            android:src="@drawable/star"/>
+
+                        <ProgressBar
+                            android:id="@+id/ratingProgressBar3"
+                            style="@android:style/Widget.ProgressBar.Horizontal"
+                            android:layout_width="130dp"
+                            android:layout_height="5dp"
+                            android:layout_marginStart="@dimen/margin_medium"
+                            android:layout_gravity="center_vertical"
+                            android:max="5"
+                            android:progressBackgroundTint="#DEDCDC"
+                            android:progressTint="@color/gold"/>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/llTwoStar"
+                        android:layout_width="wrap_content"
+                        android:layout_alignStart="@id/llFiveStar"
+                        android:layout_below="@id/llThreeStar"
+                        android:layout_marginTop="@dimen/margin_medium"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="13dp"
+                            android:layout_height="wrap_content"
+                            android:textSize="@dimen/text_small"
+                            android:fontFamily="@font/dmsans_light"
+                            android:text="2"/>
+
+                        <ImageView
+                            android:layout_width="12dp"
+                            android:layout_height="12dp"
+                            android:layout_marginStart="@dimen/margin_small"                            android:layout_gravity="center_vertical"
+                            android:src="@drawable/star"/>
+
+                        <ProgressBar
+                            android:id="@+id/ratingProgressBar2"
+                            style="@android:style/Widget.ProgressBar.Horizontal"
+                            android:layout_width="130dp"
+                            android:layout_height="5dp"
+                            android:layout_marginStart="@dimen/margin_medium"
+                            android:layout_gravity="center_vertical"
+                            android:max="5"
+                            android:progressBackgroundTint="#DEDCDC"
+                            android:progressTint="@color/gold"/>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_alignStart="@id/llFiveStar"
+                        android:layout_below="@id/llTwoStar"
+                        android:layout_marginTop="@dimen/margin_medium"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="13dp"
+                            android:layout_height="wrap_content"
+                            android:textSize="@dimen/text_small"
+                            android:fontFamily="@font/dmsans_light"
+                            android:text="1"/>
+
+                        <ImageView
+                            android:layout_width="12dp"
+                            android:layout_height="16dp"
+                            android:layout_gravity="center_vertical"
+                            android:layout_marginStart="@dimen/margin_small"                            android:src="@drawable/star" />
+
+                        <ProgressBar
+                            android:id="@+id/ratingProgressBar1"
+                            style="@android:style/Widget.ProgressBar.Horizontal"
+                            android:layout_width="130dp"
+                            android:layout_height="5dp"
+                            android:layout_marginStart="@dimen/margin_medium"
+                            android:layout_gravity="center_vertical"
+                            android:max="5"
+                            android:progress="0"
+                            android:progressBackgroundTint="#DEDCDC"
+                            android:progressTint="@color/gold"/>
+                    </LinearLayout>
+                </RelativeLayout>
+            </RelativeLayout>
+
+            <TextView
+                android:id="@+id/tvLatestReviews"
+                android:layout_width="wrap_content"
+                android:layout_below="@id/rlRatingCard"
+                android:fontFamily="@font/dmsans_medium"
+                android:layout_marginTop="@dimen/margin_medium_2"
+                android:layout_marginStart="@dimen/margin_medium_2"
+                android:layout_height="wrap_content"
+                android:text="Latest Reviews"/>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvReviews"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/tvLatestReviews"
+                android:layout_marginTop="@dimen/margin_medium_3"
+                android:layout_marginStart="@dimen/margin_medium_2"
+                android:layout_marginEnd="@dimen/margin_medium_2"/>
+        </RelativeLayout>
+    </androidx.core.widget.NestedScrollView>
+</RelativeLayout>

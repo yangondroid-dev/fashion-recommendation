@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string-array name="category_list">
+        <item>Jacket</item>
+        <item>Shirt</item>
+        <item>Pants</item>
+        <item>Skirts</item>
+        <item>Blouses</item>
+        <item>Dress</item>
+    </string-array>
+
+    <string-array name="style_list">
+        <item>Casual</item>
+        <item>Formal</item>
+        <item>Sporty</item>
+        <item>Bohemian</item>
+        <item>StreetWear</item>
+    </string-array>
+
+</resources>

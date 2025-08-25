@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ui.activities.CartActivity">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/appBar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolBar"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:title="Cart Details"
+            app:titleTextColor="@color/black"
+            app:titleCentered="true" />
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <com.google.android.material.progressindicator.LinearProgressIndicator
+        android:id="@+id/linearProgress"
+        android:visibility="gone"
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:layout_below="@id/appBar"
+        android:layout_marginEnd="@dimen/margin_small" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvFoodCartItems"
+        android:layout_width="match_parent"
+        android:paddingBottom="@dimen/margin_medium"
+        android:paddingTop="@dimen/margin_medium_2"
+        android:layout_below="@id/appBar"
+        android:layout_above="@id/etDescription"
+        android:layout_height="wrap_content"/>
+
+    <LinearLayout
+        android:id="@+id/llNoItem"
+        android:layout_width="wrap_content"
+        android:layout_centerInParent="true"
+        android:visibility="gone"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        tools:ignore="UseCompoundDrawables">
+        <ImageView
+            android:layout_width="@dimen/margin_50dp"
+            android:layout_height="@dimen/margin_50dp"
+            android:layout_gravity="center_horizontal"
+            android:contentDescription="@string/content_empty_cart"
+            android:src="@drawable/empty_cart"
+            android:layout_marginBottom="@dimen/margin_medium" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="@dimen/text_regular_2x"
+            android:text="@string/no_item_found"
+            android:fontFamily="@font/rubik_light"/>
+    </LinearLayout>
+
+    <EditText
+        android:id="@+id/etDescription"
+        android:layout_width="match_parent"
+        android:layout_height="80dp"
+        android:hint="Add a description..."
+        android:gravity="top"
+        android:layout_marginTop="@dimen/margin_small"
+        android:padding="12dp"
+        android:background="@color/light_green"
+        android:layout_above="@id/bottomLayout"
+        android:textSize="16sp"
+        android:fontFamily="@font/dmsans_regular"
+        android:inputType="textMultiLine"
+        android:imeOptions="actionDone" />
+
+    <RelativeLayout
+        android:id="@+id/bottomLayout"
+        android:layout_width="match_parent"
+        android:layout_alignParentBottom="true"
+        android:layout_height="wrap_content"
+        android:background="@color/food_cart_bg_color"
+        android:elevation="8dp"
+        android:padding="16dp">
+
+        <TextView
+            android:id="@+id/total"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Total: "
+            android:textSize="18sp"
+            android:fontFamily="@font/rubik_light"
+            android:layout_centerVertical="true"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/totalPrice"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_toEndOf="@id/total"
+            android:layout_marginStart="@dimen/margin_small"
+            android:text="0"
+            android:textSize="@dimen/text_regular_2x"
+            android:layout_centerVertical="true"
+            android:fontFamily="@font/dmsans_medium"
+            android:gravity="end" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/orderButton"
+            android:layout_width="200dp"
+            android:layout_height="wrap_content"
+            app:cornerRadius="@dimen/margin_medium"
+            android:layout_marginEnd="@dimen/margin_medium"
+            android:layout_alignParentEnd="true"
+            android:text="@string/lbl_place_order"
+            android:textColor="@color/place_order_text_color"
+            android:textSize="16sp"/>
+    </RelativeLayout>
+</RelativeLayout>

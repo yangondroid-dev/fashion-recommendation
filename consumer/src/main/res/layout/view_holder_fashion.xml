@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="170dp"
+    android:layout_height="wrap_content"
+    android:elevation="@dimen/margin_small"
+    android:layout_marginBottom="@dimen/margin_medium"
+    android:background="@drawable/background_dish_viewholder"
+    android:layout_marginTop="@dimen/margin_medium"
+    android:layout_marginEnd="@dimen/margin_medium_2">
+
+    <FrameLayout
+        android:id="@+id/flImage"
+        android:elevation="@dimen/margin_medium"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/ivPosterImage"
+            android:layout_width="match_parent"
+            android:clipToOutline="true"
+            android:layout_height="120dp"
+            android:background="@drawable/rounded_corners"
+            android:scaleType="center"
+            android:src="@drawable/images_curry" />
+
+        <TextView
+            android:id="@+id/tvAvailable"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Not Available"
+            android:visibility="visible"
+            android:rotation="325"
+            android:textColor="@color/white"
+            android:layout_gravity="center"
+            android:textStyle="italic"
+            android:textSize="@dimen/text_regular_3x"
+            android:elevation="@dimen/margin_medium_2" />
+
+        <View
+            android:id="@+id/overlayClosed"
+            android:layout_width="match_parent"
+            android:layout_height="130dp"
+            android:background="@drawable/background_closed_view"
+            android:visibility="visible"
+            android:elevation="@dimen/margin_medium" />
+    </FrameLayout>
+
+    <RelativeLayout
+        android:id="@+id/rlFoodInfo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/margin_medium_2"
+        android:layout_below="@id/flImage">
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:text="Mixed paella with extra toppings and sides"
+            android:textColor="@color/black"
+            android:textSize="@dimen/text_regular"
+            android:layout_marginEnd="@dimen/margin_small"
+            android:layout_marginTop="@dimen/margin_medium"
+            android:gravity="start"
+            android:layout_weight="1" />
+
+        <LinearLayout
+            android:id="@+id/llCalories"
+            android:layout_below="@id/tvTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvStyle"
+                android:text="Casual"
+                android:fontFamily="@font/rubik_light"
+                android:layout_marginTop="@dimen/margin_small"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+        </LinearLayout>
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvPrice"
+            android:text="4500"
+            android:textSize="@dimen/text_regular_2x"
+            android:fontFamily="@font/rubik_medium"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:layout_marginTop="@dimen/margin_card_medium"
+            android:layout_marginBottom="@dimen/margin_small"
+            android:textColor="@color/black"
+            android:layout_below="@id/llCalories"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:visibility="gone"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/rlFoodInfo"
+        android:background="@drawable/background_restaurant_name">
+
+        <ImageView
+            android:id="@+id/ivRestLogo"
+            android:scaleType="fitXY"
+            android:padding="@dimen/margin_medium"
+            android:layout_width="@dimen/margin_30dp"
+            android:layout_height="@dimen/margin_30dp"
+            android:src="@drawable/home_icon"
+            app:tint="@color/icon_black"/>
+        <TextView
+            android:id="@+id/tvRestaurantName"
+            android:textSize="@dimen/text_small"
+            android:layout_width="wrap_content"
+            android:layout_centerVertical="true"
+            android:layout_toEndOf="@id/ivRestLogo"
+            android:layout_height="wrap_content"
+            android:text="- - -"/>
+    </RelativeLayout>
+</RelativeLayout>

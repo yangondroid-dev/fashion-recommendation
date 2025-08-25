@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ui.activities.LoginActivity">
+
+    <LinearLayout
+        android:id="@+id/rlLogo"
+        android:layout_marginTop="@dimen/margin_xlarge"
+        android:layout_width="match_parent"
+        android:orientation="vertical"
+        android:layout_height="220dp">
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="@dimen/margin_xlarge"
+            android:scaleType="centerCrop"
+            android:contentDescription="@string/content_content_logo"
+            android:src="@drawable/consumer"/>
+
+        <TextView
+            android:id="@+id/welcomeHeader"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/dmsans_bold"
+            android:layout_marginTop="@dimen/margin_medium_2"
+            android:layout_gravity="center_horizontal"
+            android:text="Welcome Back!"
+            android:textColor="@color/black"
+            android:textSize="@dimen/text_heading_1x" />
+    </LinearLayout>
+
+    <RelativeLayout
+        android:layout_below="@id/rlLogo"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/edtLayoutEmail"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:hintTextColor="@color/colorAccent"
+            android:layout_marginTop="@dimen/margin_xxlarge"
+            app:endIconMode="clear_text"
+            app:startIconTint="@android:color/transparent"
+            app:startIconTintMode="screen"
+            app:startIconDrawable="@drawable/mail_64px"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            app:endIconTint="@color/secondaryTextColor"
+            android:layout_marginEnd="@dimen/margin_medium_3"
+            android:layout_marginStart="@dimen/margin_medium_3">
+
+            <androidx.appcompat.widget.AppCompatEditText
+                android:id="@+id/etUserName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/lbl_email"
+                android:inputType="textEmailAddress"
+                android:textColor="@color/black"
+                android:textColorHint="@color/secondaryTextColor"/>
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/edtLayoutPassword"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:hintTextColor="@color/colorAccent"
+            android:layout_marginTop="@dimen/margin_large"
+            app:endIconMode="password_toggle"
+            app:startIconTint="@android:color/transparent"
+            app:startIconTintMode="screen"
+            app:startIconDrawable="@drawable/padlock_64"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            app:endIconTint="@color/secondaryTextColor"
+            android:layout_below="@id/edtLayoutEmail"
+            android:layout_marginEnd="@dimen/margin_medium_3"
+            android:layout_marginStart="@dimen/margin_medium_3">
+
+            <androidx.appcompat.widget.AppCompatEditText
+                android:id="@+id/etPassword"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/lbl_password"
+                android:inputType="textPassword"
+                android:textColor="@color/black"
+                android:textColorHint="@color/secondaryTextColor"/>
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <TextView
+            android:id="@+id/tvForgetPassword"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/lbl_forgot_password"
+            android:visibility="gone"
+            android:fontFamily="@font/dmsans_medium"
+            android:textSize="@dimen/text_regular_2x"
+            android:elevation="@dimen/margin_medium"
+            android:layout_marginTop="@dimen/margin_medium"
+            android:layout_alignParentEnd="true"
+            android:layout_marginEnd="@dimen/margin_large"
+            android:layout_below="@id/edtLayoutPassword"
+            android:textColor="#0D45E7" />
+
+        <LinearLayout
+            android:id="@+id/llBtnLogin"
+            android:layout_width="match_parent"
+            android:layout_marginTop="@dimen/margin_large"
+            android:layout_below="@id/tvForgetPassword"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+            <ProgressBar
+                android:id="@+id/progressLoading"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:visibility="gone"
+                android:elevation="@dimen/margin_medium_2"
+                android:indeterminateTint="@color/colorPrimary"/>
+
+            <Button
+                android:id="@+id/btnLogin"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:focusable="true"
+                android:text="Sign in"
+                android:clickable="true"
+                app:cornerRadius="@dimen/margin_medium"
+                android:foreground="?android:attr/selectableItemBackgroundBorderless"
+                android:elevation="4dp"
+                android:layout_marginStart="@dimen/margin_medium_3"
+                android:layout_marginEnd="@dimen/margin_medium_3" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/llBtnLogin"
+            android:layout_centerHorizontal="true"
+            android:layout_marginTop="@dimen/margin_medium_3"
+            android:orientation="horizontal">
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/margin_small"
+                android:fontFamily="@font/dmsans_light"
+                android:text="Don't have an account?"
+                android:textSize="@dimen/text_regular_2x" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvRegister"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Create an account"
+                android:fontFamily="@font/dmsans_regular"
+                android:textColor="@color/blueDark"
+                android:textSize="@dimen/text_regular_2x"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </RelativeLayout>
+
+</RelativeLayout>

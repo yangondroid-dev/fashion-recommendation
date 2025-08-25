@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="little_white">#525151</color>
+    <color name="icon_black">#F2F2F2</color>
+    <color name="black">#FFFFFF</color>
+
+    <color name="order_title">#373636</color>
+    <color name="restaurant_card_color">#062131</color>
+    <color name="background_color_header">#1A3A4B</color>
+    <color name="bg_food_cart_footer">#241B2A</color>
+    <color name="frame_bg_color">#212121</color>
+    <color name="search_background">#504E4F</color>
+    <color name="icon_color">#FFFFFF</color>
+    <color name="bg_add_to_cart">#453F3F</color>
+    <color name="icon_heart">#891F1D</color>
+    <color name="food_cart_bg_color">#221E2C</color>
+    <color name="light_green">#272E2A</color>
+    <color name="place_order_text_color">#1B1B1B</color>
+
+</resources>

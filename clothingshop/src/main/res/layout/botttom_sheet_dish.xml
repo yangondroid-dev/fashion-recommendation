@@ -1,0 +1,113 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:background="@drawable/background_bottom_sheet"
+    android:padding="16dp">
+
+    <TextView
+        android:id="@+id/dish_name"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/lbl_dish_name"
+        android:layout_marginTop="@dimen/margin_medium_2"
+        android:textColor="@color/black"
+        android:layout_marginBottom="@dimen/margin_small"
+        android:textSize="@dimen/text_regular_2x_n"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tvPrice"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/lbl_mmk_8500"
+        android:textColor="@color/money"
+        android:layout_marginTop="@dimen/margin_medium"
+        android:textSize="@dimen/text_regular_2x"/>
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Style:"
+            android:fontFamily="@font/dmsans_light"
+            android:layout_marginEnd="@dimen/margin_medium_2"
+            android:layout_marginTop="@dimen/margin_medium"
+            android:textSize="@dimen/text_regular"/>
+
+        <TextView
+            android:id="@+id/tvCalories"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="_"
+            android:textColor="@color/black"
+            android:layout_marginTop="@dimen/margin_medium"
+            android:textSize="@dimen/text_regular"/>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Category:"
+            android:fontFamily="@font/dmsans_light"
+            android:layout_marginEnd="@dimen/margin_medium"
+            android:layout_marginTop="@dimen/margin_medium"
+            android:textSize="@dimen/text_regular"/>
+        <TextView
+            android:id="@+id/tvTaste"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/black"
+            android:layout_marginTop="@dimen/margin_medium"
+            android:textSize="@dimen/text_regular"/>
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvDishDescription"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/black"
+        android:text="Fashion Description"
+        android:layout_marginTop="@dimen/margin_large" />
+
+    <LinearLayout
+        style="?android:attr/buttonBarStyle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/margin_large"
+        android:layout_gravity="center"
+        android:weightSum="1"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btnDeleteDish"
+            style="?android:attr/buttonBarButtonStyle"
+            android:layout_width="0dp"
+            android:layout_weight="0.5"
+            app:cornerRadius="@dimen/margin_medium"
+            android:layout_height="wrap_content"
+            android:textColor="@color/white"
+            android:backgroundTint="@color/red"
+            android:layout_marginEnd="@dimen/margin_medium_2"
+            android:text="@string/lbl_delete" />
+
+        <Button
+            android:id="@+id/btnUpdateDish"
+            style="?android:attr/buttonBarButtonStyle"
+            android:layout_width="0dp"
+            android:layout_weight="0.5"
+            app:cornerRadius="@dimen/margin_medium"
+            android:layout_height="wrap_content"
+            android:textColor="@color/white"
+            android:backgroundTint="@color/colorAccent"
+            android:text="@string/lbl_edit" />
+    </LinearLayout>
+</LinearLayout>
